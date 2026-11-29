@@ -83,20 +83,20 @@
                       :key="`a-${i}`"
                       class="hero-shot vision-glass-inner relative shrink-0 overflow-hidden rounded-xl border border-white/20"
                     >
-                      <img :src="img" alt="DEVNAPP system screen" class="w-full h-40 sm:h-48 object-cover object-top" loading="lazy" />
+                      <img :src="img" alt="DEVNAPP system screen" class="w-full h-40 sm:h-48 object-cover object-top" loading="lazy" decoding="async" />
                     </div>
                   </div>
                 </div>
 
-                <!-- Column B — scroll down -->
-                <div class="hidden sm:block flex-1 overflow-hidden">
+                <!-- Column B — scroll down (desktop only) -->
+                <div v-if="!isMobile" class="hidden sm:block flex-1 overflow-hidden">
                   <div class="hero-marquee-down flex flex-col gap-3 will-change-transform">
                     <div
                       v-for="(img, i) in scrollImagesB"
                       :key="`b-${i}`"
                       class="hero-shot vision-glass-inner relative shrink-0 overflow-hidden rounded-xl border border-white/20"
                     >
-                      <img :src="img" alt="DEVNAPP system screen" class="w-full h-40 sm:h-48 object-cover object-top" loading="lazy" />
+                      <img :src="img" alt="DEVNAPP system screen" class="w-full h-40 sm:h-48 object-cover object-top" loading="lazy" decoding="async" />
                     </div>
                   </div>
                 </div>
@@ -283,10 +283,14 @@ const nextFleet = () => {
 const baseA = [tm1, af1, tm2, af3, tm3]
 const baseB = [af2, tm4, af4, tm1, af5]
 
-const scrollImagesA = [...baseA, ...baseA]
-const scrollImagesB = [...baseB, ...baseB]
+const isMobile = ref(typeof window !== 'undefined' ? window.innerWidth < 768 : false)
+const scrollImagesA = computed(() => isMobile.value ? baseA : [...baseA, ...baseA])
+const scrollImagesB = computed(() => isMobile.value ? [] : [...baseB, ...baseB])
 
 onMounted(() => {
+  if (typeof window !== 'undefined') {
+    isMobile.value = window.innerWidth < 768
+  }
   if (badgeRef.value) {
     animate(badgeRef.value, {
       opacity: [0, 1],

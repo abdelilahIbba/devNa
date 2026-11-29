@@ -3,8 +3,8 @@
     <!-- Cyber DNA animated background matching banner-devnapp.jpg — z-index 0, fixed inset-0 -->
     <CyberDnaBackground />
 
-    <!-- Ambient Backlight Orbs (pierce through frosted glass, positioned behind content at z-0) -->
-    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <!-- Ambient Backlight Orbs (pierce through frosted glass, positioned behind content at z-0, hidden on mobile for GPU protection) -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden hidden md:block" aria-hidden="true">
       <!-- Orb 1: Top Right Vibrant Cyan Orb (#00A8FF) -->
       <div
         class="absolute -top-24 right-[-10%] w-[680px] h-[680px] rounded-full"
@@ -60,6 +60,11 @@ import CyberDnaBackground from '@/components/CyberDnaBackground.vue'
 let pointerHandler: ((e: PointerEvent) => void) | null = null
 
 onMounted(() => {
+  // Disable mouse spotlight tracking on touch/mobile devices to avoid scroll jank
+  if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) {
+    return
+  }
+
   pointerHandler = (e: PointerEvent) => {
     const target = (e.target as HTMLElement | null)?.closest(
       '.vision-glass-card, .ios-glass, .ios-glass-card, .ios-glass-static'

@@ -73,6 +73,17 @@ const strands: DnaStrand[] = []
 const strandConstellations: ConstellationNode[][] = []
 const strandSparkles: SparkleParticle[][] = []
 
+// Pre-allocated typed arrays to eliminate per-frame GC allocations and memory churn
+const MAX_BP = 64
+const nodesX = new Float32Array(MAX_BP)
+const nodesY1 = new Float32Array(MAX_BP)
+const nodesZ1 = new Float32Array(MAX_BP)
+const nodesY2 = new Float32Array(MAX_BP)
+const nodesZ2 = new Float32Array(MAX_BP)
+
+let prevW = 0
+let prevH = 0
+
 // ─── Build Offscreen Glow Sprites (Created once) ─────────────────────────────
 function buildSprites(): void {
   // 1. Cyan Glow Sprite (36x36)
@@ -310,10 +321,57 @@ function initStrands(): void {
   strandConstellations.length = 0
   strandSparkles.length = 0
 
-  const primaryBp = isMobile ? 22 : 46
-  const microBp = isMobile ? 12 : 22
-  const constCount = isMobile ? 10 : 26
-  const sparkleCount = isMobile ? 16 : 42
+  if (isMobile) {
+    // Ultra-optimized for mobile: 1 primary double-helix + 1 subtle micro strand
+    strands.push({
+      centerYRatio: 0.35,
+      startXRatio: -0.05,
+      endXRatio: 1.05,
+      tilt: -0.03,
+      radius: 38,
+      pitch: 2.8,
+      basePairs: 22,
+      rotationSpeed: 0.00042,
+      waveSpeed: 0.0006,
+      waveFreq: 2.0,
+      waveAmp: 8,
+      opacity: 0.65,
+      scale: 0.85,
+      isPrimary: true,
+      rotAngle: 0,
+      wavePhase: 0
+    })
+
+    strands.push({
+      centerYRatio: 0.78,
+      startXRatio: 0.02,
+      endXRatio: 0.98,
+      tilt: 0.025,
+      radius: 22,
+      pitch: 2.0,
+      basePairs: 14,
+      rotationSpeed: 0.00028,
+      waveSpeed: 0.0004,
+      waveFreq: 1.6,
+      waveAmp: 6,
+      opacity: 0.28,
+      scale: 0.48,
+      isPrimary: false,
+      rotAngle: 1.1,
+      wavePhase: 0.5
+    })
+
+    strandConstellations.push([])
+    strandConstellations.push([])
+    strandSparkles.push([])
+    strandSparkles.push([])
+    return
+  }
+
+  const primaryBp = 46
+  const microBp = 22
+  const constCount = 26
+  const sparkleCount = 42
 
   // 1. Primary Strand A (Upper Half - Dynamic Holographic Double Helix)
   strands.push({
@@ -433,8 +491,16 @@ function handleResize(): void {
 
   const W = window.innerWidth
   const H = window.innerHeight
+
+  // Guard against mobile Safari toolbar show/hide triggering resize loop on scroll
+  if (prevW > 0 && W === prevW && Math.abs(H - prevH) < 140) {
+    return
+  }
+  prevW = W
+  prevH = H
+
   isMobile = W < 768 || (navigator.hardwareConcurrency != null && navigator.hardwareConcurrency <= 4)
-  dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.1 : 1.35)
+  dpr = isMobile ? 1.0 : Math.min(window.devicePixelRatio || 1, 1.35)
 
   canvas.width = Math.round(W * dpr)
   canvas.height = Math.round(H * dpr)
@@ -486,15 +552,11 @@ function render(now: number): void {
     const rad = s.radius * dpr
     const scale = s.scale
 
-    // Arrays to store 3D node coordinates for this strand
-    const nodesX: number[] = new Array(bp)
-    const nodesY1: number[] = new Array(bp)
-    const nodesZ1: number[] = new Array(bp)
-    const nodesY2: number[] = new Array(bp)
-    const nodesZ2: number[] = new Array(bp)
+    // Use pre-allocated typed arrays for zero-allocation performance
+    const count = Math.min(bp, MAX_BP)
 
-    for (let i = 0; i < bp; i++) {
-      const t = i / (bp - 1)
+    for (let i = 0; i < count; i++) {
+      const t = i / (count - 1)
       const x = startX + t * spanX
       const wave = Math.sin(t * s.waveFreq * Math.PI + s.wavePhase) * s.waveAmp * dpr
       const tiltOffset = (t - 0.5) * s.tilt * W
@@ -515,7 +577,7 @@ function render(now: number): void {
     // Ribbon 1
     ctx.beginPath()
     ctx.moveTo(nodesX[0], nodesY1[0])
-    for (let i = 1; i < bp; i++) {
+    for (let i = 1; i < count; i++) {
       ctx.lineTo(nodesX[i], nodesY1[i])
     }
     ctx.strokeStyle = `rgba(0, 210, 255, ${s.opacity * 0.72})`
@@ -530,7 +592,7 @@ function render(now: number): void {
     // Ribbon 2 (opposite phase)
     ctx.beginPath()
     ctx.moveTo(nodesX[0], nodesY2[0])
-    for (let i = 1; i < bp; i++) {
+    for (let i = 1; i < count; i++) {
       ctx.lineTo(nodesX[i], nodesY2[i])
     }
     ctx.strokeStyle = `rgba(0, 210, 255, ${s.opacity * 0.72})`
@@ -543,7 +605,7 @@ function render(now: number): void {
     ctx.stroke()
 
     // ─── B. Base-Pair Rungs & Glowing Solder Nodes ───
-    for (let i = 0; i < bp; i++) {
+    for (let i = 0; i < count; i++) {
       const x = nodesX[i]
       const y1 = nodesY1[i]
       const y2 = nodesY2[i]
@@ -686,6 +748,8 @@ function onWindowResize(): void {
 }
 
 // ─── Lifecycle Setup ────────────────────────────────────────────────────────
+let initTimer: any = null
+
 onMounted(() => {
   const canvas = canvasRef.value
   if (!canvas) return
@@ -693,7 +757,6 @@ onMounted(() => {
   ctx = canvas.getContext('2d')
   buildSprites()
 
-  // Non-blocking initial paint: Defer initialization with requestIdleCallback or setTimeout
   const startInit = () => {
     handleResize()
     window.addEventListener('resize', onWindowResize, { passive: true })
@@ -707,15 +770,12 @@ onMounted(() => {
     isLoaded.value = true
   }
 
-  if ('requestIdleCallback' in window) {
-    ;(window as unknown as { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(startInit)
-  } else {
-    setTimeout(startInit, 120)
-  }
+  initTimer = setTimeout(startInit, 60)
 })
 
 onUnmounted(() => {
   isPaused = true
+  if (initTimer) clearTimeout(initTimer)
   if (rafId) cancelAnimationFrame(rafId)
   if (resizeTimer) clearTimeout(resizeTimer)
   window.removeEventListener('resize', onWindowResize)
