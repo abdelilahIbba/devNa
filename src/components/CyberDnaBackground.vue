@@ -518,8 +518,9 @@ function render(now: number): void {
   rafId = requestAnimationFrame(render)
 
   const dt = now - lastFrameTime
-  if (dt < 1000 / 30) return // Lock to 30 FPS for silky performance and cool GPU
-  lastFrameTime = now - (dt % (1000 / 30))
+  const frameInterval = isMobile ? (1000 / 22) : (1000 / 30)
+  if (dt < frameInterval) return // 22 FPS on mobile, 30 FPS on desktop for cool GPU and battery protection
+  lastFrameTime = now - (dt % frameInterval)
 
   const canvas = canvasRef.value
   if (!canvas || !ctx) return

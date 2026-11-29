@@ -1,8 +1,8 @@
 <template>
   <div class="min-h-screen bg-transparent pt-24 pb-16 page-view relative">
-    <!-- Section Backlights for Contact View -->
-    <div class="absolute top-1/3 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[75%] max-w-4xl h-[340px] bg-gradient-to-r from-[#00A8FF]/40 via-[#3B82F6]/35 to-[#1E1B4B]/40 blur-[110px] opacity-35 pointer-events-none rounded-full -z-10"></div>
-    <div class="absolute top-2/3 right-10 w-[60%] max-w-3xl h-[300px] bg-gradient-to-r from-[#3B82F6]/35 via-[#00A8FF]/35 to-[#1E1B4B]/45 blur-[110px] opacity-35 pointer-events-none rounded-full -z-10"></div>
+    <!-- Section Backlights for Contact View (hidden on mobile) -->
+    <div class="absolute top-1/3 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[75%] max-w-4xl h-[340px] bg-gradient-to-r from-[#00A8FF]/40 via-[#3B82F6]/35 to-[#1E1B4B]/40 blur-[110px] opacity-35 pointer-events-none rounded-full -z-10 hidden md:block"></div>
+    <div class="absolute top-2/3 right-10 w-[60%] max-w-3xl h-[300px] bg-gradient-to-r from-[#3B82F6]/35 via-[#00A8FF]/35 to-[#1E1B4B]/45 blur-[110px] opacity-35 pointer-events-none rounded-full -z-10 hidden md:block"></div>
 
     <div class="page-container relative z-10">
       <!-- Page Header -->

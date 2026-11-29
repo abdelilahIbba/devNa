@@ -1,8 +1,8 @@
 <template>
   <div class="min-h-screen bg-transparent pt-24 pb-16 page-view relative">
-    <!-- Backlights for About page -->
-    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] max-w-4xl h-[320px] bg-gradient-to-r from-[#00A8FF]/35 via-[#3B82F6]/30 to-[#1E1B4B]/40 blur-[110px] opacity-35 pointer-events-none rounded-full -z-10"></div>
-    <div class="absolute top-3/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] max-w-5xl h-[360px] bg-gradient-to-r from-[#3B82F6]/35 via-[#00A8FF]/35 to-[#1E1B4B]/45 blur-[110px] opacity-35 pointer-events-none rounded-full -z-10"></div>
+    <!-- Backlights for About page (hidden on mobile) -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] max-w-4xl h-[320px] bg-gradient-to-r from-[#00A8FF]/35 via-[#3B82F6]/30 to-[#1E1B4B]/40 blur-[110px] opacity-35 pointer-events-none rounded-full -z-10 hidden md:block"></div>
+    <div class="absolute top-3/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] max-w-5xl h-[360px] bg-gradient-to-r from-[#3B82F6]/35 via-[#00A8FF]/35 to-[#1E1B4B]/45 blur-[110px] opacity-35 pointer-events-none rounded-full -z-10 hidden md:block"></div>
 
     <!-- Hero Section -->
     <section class="py-12 relative overflow-hidden bg-transparent">

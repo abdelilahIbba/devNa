@@ -4,8 +4,8 @@
 
     <!-- Unified ops + proof band (Floating iOS Glass Strip) -->
     <section class="py-8 relative z-20 bg-transparent">
-      <!-- Section Backlight Orb (Pierces through glass) -->
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] max-w-4xl h-[200px] bg-gradient-to-r from-[#00A8FF]/40 via-[#3B82F6]/35 to-[#1E1B4B]/40 blur-[100px] opacity-35 pointer-events-none rounded-full -z-10"></div>
+      <!-- Section Backlight Orb (Pierces through glass, hidden on mobile for GPU protection) -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] max-w-4xl h-[200px] bg-gradient-to-r from-[#00A8FF]/40 via-[#3B82F6]/35 to-[#1E1B4B]/40 blur-[100px] opacity-35 pointer-events-none rounded-full -z-10 hidden md:block"></div>
 
       <div class="page-container max-w-6xl mx-auto">
         <div class="vision-glass-card p-5 sm:p-7">
@@ -52,8 +52,8 @@
       <div class="absolute inset-0 schematic-grid opacity-30 pointer-events-none"></div>
       <div class="absolute top-0 right-0 w-1/2 h-full bg-[radial-gradient(ellipse_at_top_right,rgba(0,194,255,0.06),transparent_55%)] pointer-events-none"></div>
 
-      <!-- Section Backlight Orb (Pierces through project cards) -->
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[75%] max-w-5xl h-[280px] bg-gradient-to-r from-[#00A8FF]/40 via-[#3B82F6]/35 to-[#1E1B4B]/45 blur-[100px] opacity-35 pointer-events-none rounded-full -z-10"></div>
+      <!-- Section Backlight Orb (Pierces through project cards, hidden on mobile for GPU protection) -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[75%] max-w-5xl h-[280px] bg-gradient-to-r from-[#00A8FF]/40 via-[#3B82F6]/35 to-[#1E1B4B]/45 blur-[100px] opacity-35 pointer-events-none rounded-full -z-10 hidden md:block"></div>
 
       <div class="page-container relative z-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
@@ -92,10 +92,10 @@
 
     <!-- Delivery method -->
     <section class="py-24 border-y border-white/10 bg-transparent relative overflow-hidden">
-      <!-- High-Impact Ambient Backlight Array (Directly pierces through frosted glass cards) -->
-      <div class="absolute top-1/2 left-[12%] -translate-y-1/2 w-[340px] h-[340px] bg-[#00c2ff]/30 blur-[110px] pointer-events-none rounded-full -z-10"></div>
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[440px] h-[340px] bg-[#3b82f6]/35 blur-[120px] pointer-events-none rounded-full -z-10"></div>
-      <div class="absolute top-1/2 right-[12%] -translate-y-1/2 w-[340px] h-[340px] bg-[#8b5cf6]/28 blur-[110px] pointer-events-none rounded-full -z-10"></div>
+      <!-- High-Impact Ambient Backlight Array (Directly pierces through frosted glass cards, hidden on mobile) -->
+      <div class="absolute top-1/2 left-[12%] -translate-y-1/2 w-[340px] h-[340px] bg-[#00c2ff]/30 blur-[110px] pointer-events-none rounded-full -z-10 hidden md:block"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[440px] h-[340px] bg-[#3b82f6]/35 blur-[120px] pointer-events-none rounded-full -z-10 hidden md:block"></div>
+      <div class="absolute top-1/2 right-[12%] -translate-y-1/2 w-[340px] h-[340px] bg-[#8b5cf6]/28 blur-[110px] pointer-events-none rounded-full -z-10 hidden md:block"></div>
 
       <div class="page-container relative z-10">
         <div class="mb-12 max-w-2xl">
@@ -111,8 +111,8 @@
             :key="step.title"
             class="relative group/card"
           >
-            <!-- Card Local Ambient Glow on Hover -->
-            <div class="absolute -inset-1 bg-gradient-to-r from-[#00c2ff]/25 via-[#3b82f6]/20 to-[#00c2ff]/25 rounded-[28px] blur-xl opacity-40 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none -z-10"></div>
+            <!-- Card Local Ambient Glow on Hover (hidden on mobile) -->
+            <div class="absolute -inset-1 bg-gradient-to-r from-[#00c2ff]/25 via-[#3b82f6]/20 to-[#00c2ff]/25 rounded-[28px] blur-xl opacity-40 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none -z-10 hidden md:block"></div>
 
             <div class="vision-glass-card p-8 h-full flex flex-col justify-between relative">
               <div>
@@ -133,9 +133,9 @@
 
     <!-- Why systems partners (Conçu comme pensent les opérateurs) -->
     <section class="py-28 relative bg-transparent overflow-hidden" ref="featuresSection">
-      <!-- Section Backlight Orbs (Pierces through bento cards) -->
-      <div class="absolute top-1/4 left-[15%] w-[460px] h-[360px] bg-[#00A8FF]/35 blur-[120px] pointer-events-none rounded-full -z-10"></div>
-      <div class="absolute bottom-1/4 right-[15%] w-[480px] h-[380px] bg-[#3B82F6]/32 blur-[120px] pointer-events-none rounded-full -z-10"></div>
+      <!-- Section Backlight Orbs (Pierces through bento cards, hidden on mobile) -->
+      <div class="absolute top-1/4 left-[15%] w-[460px] h-[360px] bg-[#00A8FF]/35 blur-[120px] pointer-events-none rounded-full -z-10 hidden md:block"></div>
+      <div class="absolute bottom-1/4 right-[15%] w-[480px] h-[380px] bg-[#3B82F6]/32 blur-[120px] pointer-events-none rounded-full -z-10 hidden md:block"></div>
 
       <div class="page-container relative z-10">
         <div class="mb-16 max-w-2xl reveal-text">
@@ -204,8 +204,8 @@
 
     <!-- Voices -->
     <section class="py-24 border-t border-white/10 relative bg-transparent overflow-hidden">
-      <!-- Section Backlight Orb (Pierces through client quotes) -->
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[75%] max-w-4xl h-[260px] bg-gradient-to-r from-[#00A8FF]/35 via-[#3B82F6]/30 to-[#8b5cf6]/25 blur-[110px] pointer-events-none rounded-full -z-10"></div>
+      <!-- Section Backlight Orb (Pierces through client quotes, hidden on mobile) -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[75%] max-w-4xl h-[260px] bg-gradient-to-r from-[#00A8FF]/35 via-[#3B82F6]/30 to-[#8b5cf6]/25 blur-[110px] pointer-events-none rounded-full -z-10 hidden md:block"></div>
 
       <div class="page-container relative z-10">
         <div class="mb-12">
@@ -281,6 +281,7 @@ const featuredProjects = ref([
     category: 'Retail',
     tags: ['Best Seller', 'High Volume'],
     technologies: ['Stock Sync', 'Analytics', 'Multi-Store'],
+    demoUrl: 'https://twamof.github.io/teckmizanne-pos-demo/',
     result: 'Reduced checkout waiting time by 37% across 4 stores'
   },
   {

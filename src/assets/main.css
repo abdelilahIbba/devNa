@@ -89,38 +89,38 @@
   }
 
   /* =========================================================================
-     VisionOS Milky-White Frosted Glass System — DEVNAPP 2.0
-     Formula: White-frost base (18%) + subtle ice-blue hint (8-10%) + Specular Rim
+     Unified Executive Dark Frosted Glass System — DEVNAPP
+     Derived directly from the Footer (.vision-glass-footer):
+     Rich deep-navy frosted glass with subtle cyan specular borders
      ========================================================================= */
 
-  /* Primary Card / Frame Glass — aliases kept for backward compat */
+  /* Primary Card / Frame Glass — unified globally */
   .vision-glass-card,
   .ios-glass,
   .ios-glass-static,
   .ios-glass-card {
     position: relative;
     background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.17) 0%,
-      rgba(255, 255, 255, 0.07) 50%,
-      rgba(56, 189, 248, 0.10) 100%
+      145deg,
+      rgba(6, 18, 44, 0.82) 0%,
+      rgba(4, 12, 30, 0.87) 60%,
+      rgba(12, 34, 72, 0.80) 100%
     ) !important;
-    backdrop-filter: blur(22px) saturate(185%) !important;
-    -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+    backdrop-filter: blur(26px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(160%) !important;
     border-radius: 24px;
-    border-top: 1.5px solid rgba(255, 255, 255, 0.52) !important;
-    border-left: 1.5px solid rgba(255, 255, 255, 0.38) !important;
-    border-right: 1px solid rgba(255, 255, 255, 0.15) !important;
-    border-bottom: 1px solid rgba(56, 189, 248, 0.24) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.28) !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.20) !important;
     box-shadow:
-      0 20px 45px -10px rgba(2, 8, 23, 0.55),
-      inset 0 1px 2px rgba(255, 255, 255, 0.44),
-      inset 0 0 24px rgba(255, 255, 255, 0.05) !important;
+      0 20px 50px rgba(0, 0, 0, 0.60),
+      inset 0 1px 1px rgba(255, 255, 255, 0.20) !important;
     transform: translateZ(0);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, background 0.25s ease;
   }
 
-  /* Surface Specular Sheen */
+  /* Surface Specular Sheen (Subtle, non-milky) */
   .vision-glass-card::before,
   .ios-glass::before,
   .ios-glass-static::before,
@@ -131,8 +131,8 @@
     border-radius: inherit;
     background: linear-gradient(
       125deg,
-      rgba(255, 255, 255, 0.18) 0%,
-      rgba(255, 255, 255, 0.04) 32%,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0.01) 32%,
       transparent 65%
     );
     pointer-events: none;
@@ -149,8 +149,8 @@
     border-radius: inherit;
     background: radial-gradient(
       520px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
-      rgba(125, 211, 252, 0.14),
-      rgba(59, 130, 246, 0.06) 45%,
+      rgba(0, 194, 255, 0.10),
+      rgba(59, 130, 246, 0.04) 45%,
       transparent 70%
     );
     pointer-events: none;
@@ -169,18 +169,17 @@
   .ios-glass:hover,
   .ios-glass-card:hover {
     background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.10) 50%,
-      rgba(56, 189, 248, 0.14) 100%
+      145deg,
+      rgba(8, 24, 56, 0.85) 0%,
+      rgba(5, 15, 36, 0.89) 60%,
+      rgba(14, 42, 86, 0.83) 100%
     ) !important;
-    border-top-color: rgba(255, 255, 255, 0.75) !important;
-    border-left-color: rgba(255, 255, 255, 0.55) !important;
+    border-top-color: rgba(255, 255, 255, 0.38) !important;
+    border-bottom-color: rgba(56, 189, 248, 0.32) !important;
     box-shadow:
-      0 26px 55px -10px rgba(2, 8, 23, 0.65),
-      0 0 28px -5px rgba(56, 189, 248, 0.22),
-      inset 0 1px 3px rgba(255, 255, 255, 0.55),
-      inset 0 -10px 24px rgba(56, 189, 248, 0.10) !important;
+      0 24px 55px rgba(0, 0, 0, 0.70),
+      0 0 24px -5px rgba(56, 189, 248, 0.20),
+      inset 0 1px 2px rgba(255, 255, 255, 0.30) !important;
     transform: translateY(-2px) translateZ(0);
   }
 
@@ -188,22 +187,21 @@
   .ios-glass-pill {
     position: relative;
     background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.18) 0%,
-      rgba(255, 255, 255, 0.08) 50%,
-      rgba(56, 189, 248, 0.10) 100%
+      145deg,
+      rgba(6, 18, 44, 0.84) 0%,
+      rgba(4, 12, 30, 0.88) 60%,
+      rgba(12, 34, 72, 0.82) 100%
     ) !important;
-    backdrop-filter: blur(24px) saturate(190%) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+    backdrop-filter: blur(28px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(160%) !important;
     border-radius: 9999px;
-    border-top: 1.5px solid rgba(255, 255, 255, 0.55) !important;
-    border-left: 1.5px solid rgba(255, 255, 255, 0.40) !important;
-    border-right: 1px solid rgba(255, 255, 255, 0.16) !important;
-    border-bottom: 1px solid rgba(56, 189, 248, 0.25) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.30) !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.20) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.22) !important;
     box-shadow:
-      0 16px 40px rgba(2, 8, 23, 0.45),
-      inset 0 1px 2px rgba(255, 255, 255, 0.50),
-      inset 0 0 20px rgba(255, 255, 255, 0.05) !important;
+      0 20px 50px rgba(0, 0, 0, 0.65),
+      inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
     transform: translateZ(0);
   }
 
@@ -213,13 +211,14 @@
   .ios-glass-nested {
     position: relative;
     background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(125, 211, 252, 0.10) 100%
+      145deg,
+      rgba(10, 26, 60, 0.65) 0%,
+      rgba(6, 18, 44, 0.75) 100%
     ) !important;
-    border: 1px solid rgba(255, 255, 255, 0.34) !important;
-    border-top: 1.5px solid rgba(255, 255, 255, 0.50) !important;
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.40) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.18) !important;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15) !important;
     border-radius: 16px;
     transition: all 0.25s ease;
   }
@@ -227,11 +226,11 @@
   .vision-glass-inner:hover,
   .ios-glass-subcard:hover {
     background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.28) 0%,
-      rgba(125, 211, 252, 0.15) 100%
+      145deg,
+      rgba(14, 34, 76, 0.75) 0%,
+      rgba(8, 22, 52, 0.82) 100%
     ) !important;
-    border-top-color: rgba(255, 255, 255, 0.65) !important;
+    border-top-color: rgba(255, 255, 255, 0.35) !important;
   }
 
   /* High-contrast semi-opaque deep navy footer glass for 100% text legibility */
@@ -257,21 +256,35 @@
 
   @media (max-width: 768px) {
     /* Mobile Safari WebKit Crash Prevention:
-       Disable real-time backdrop-filter on mobile so WebKit does NOT re-rasterize
-       blur layers over the animating canvas every frame, while preserving identical frosted dark-glass styling */
+       1. Completely disable real-time backdrop-filter on all elements and pseudo-elements
+       2. Eliminate expensive translateZ(0) to avoid GPU layer allocations
+       3. Provide solid/high-opacity glass simulation with zero GPU rasterization overhead */
+    *,
+    *::before,
+    *::after {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    [class*="backdrop-blur"] {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
     .vision-glass-card,
     .ios-glass,
     .ios-glass-static,
-    .ios-glass-card {
+    .ios-glass-card,
+    .ios-glass-pill {
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
       background: linear-gradient(
         145deg,
-        rgba(10, 22, 48, 0.92) 0%,
-        rgba(6, 16, 36, 0.95) 50%,
-        rgba(14, 32, 64, 0.90) 100%
+        rgba(10, 22, 48, 0.94) 0%,
+        rgba(6, 16, 36, 0.96) 50%,
+        rgba(14, 32, 64, 0.92) 100%
       ) !important;
-      box-shadow: 0 12px 30px -5px rgba(2, 8, 23, 0.6) !important;
+      box-shadow: 0 8px 24px -4px rgba(2, 8, 23, 0.6) !important;
       transform: none !important;
     }
 
@@ -280,7 +293,8 @@
     .ios-glass-nested {
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
-      background: rgba(255, 255, 255, 0.10) !important;
+      background: rgba(255, 255, 255, 0.08) !important;
+      transform: none !important;
     }
 
     .vision-glass-footer {
@@ -293,6 +307,7 @@
       ) !important;
       border-radius: 20px;
       padding: 2rem 1.25rem 1.5rem;
+      transform: none !important;
     }
   }
 

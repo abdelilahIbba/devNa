@@ -1,8 +1,8 @@
 <template>
   <div class="min-h-screen bg-transparent pt-24 pb-16 page-view relative">
-    <!-- Section Backlights (Piercing through project cards glass) -->
-    <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] max-w-5xl h-[350px] bg-gradient-to-r from-[#00A8FF]/40 via-[#3B82F6]/35 to-[#1E1B4B]/45 blur-[110px] opacity-35 pointer-events-none rounded-full -z-10"></div>
-    <div class="absolute top-2/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] max-w-5xl h-[350px] bg-gradient-to-r from-[#3B82F6]/35 via-[#00A8FF]/35 to-[#1E1B4B]/45 blur-[110px] opacity-35 pointer-events-none rounded-full -z-10"></div>
+    <!-- Section Backlights (Piercing through project cards glass, hidden on mobile) -->
+    <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] max-w-5xl h-[350px] bg-gradient-to-r from-[#00A8FF]/40 via-[#3B82F6]/35 to-[#1E1B4B]/45 blur-[110px] opacity-35 pointer-events-none rounded-full -z-10 hidden md:block"></div>
+    <div class="absolute top-2/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] max-w-5xl h-[350px] bg-gradient-to-r from-[#3B82F6]/35 via-[#00A8FF]/35 to-[#1E1B4B]/45 blur-[110px] opacity-35 pointer-events-none rounded-full -z-10 hidden md:block"></div>
 
     <div class="page-container relative z-10">
       <!-- Page Header -->
@@ -105,6 +105,7 @@ const localizedProjects = computed(() => {
       category: isFr ? 'Commerce & Retail' : isAr ? 'التجزئة والمتاجر' : 'Retail',
       tags: isFr ? ['Fort Volume', 'Multi-Boutique'] : isAr ? ['حجم مبيعات عالي', 'فروع متعددة'] : ['High Volume'],
       technologies: isFr ? ['Sync Stock', 'Reporting', 'Caisse Tactile'] : isAr ? ['مزامنة المخزون', 'التقارير', 'نقطة بيع'] : ['Stock Sync', 'Reporting', 'POS'],
+      demoUrl: 'https://twamof.github.io/teckmizanne-pos-demo/',
       result: isFr
         ? 'Temps d’attente en caisse réduit de 37% sur 4 magasins'
         : isAr

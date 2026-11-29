@@ -28,8 +28,19 @@
           <span class="truncate">devnapp://{{ project.title.toLowerCase().replace(/[^a-z0-9]/g, '-') }}</span>
         </div>
 
-        <!-- Live Status Pill -->
-        <div class="flex items-center gap-1.5 text-[10px] font-mono-sys text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+        <!-- Live Status / Demo Pill -->
+        <a
+          v-if="project.demoUrl"
+          :href="project.demoUrl"
+          target="_blank"
+          rel="noopener"
+          @click.stop
+          class="flex items-center gap-1.5 text-[10px] sm:text-xs font-mono-sys font-bold text-[#010217] bg-gradient-to-r from-emerald-400 to-[#00c2ff] hover:brightness-110 px-3 py-1 rounded-full transition-all shadow-[0_0_14px_rgba(0,194,255,0.4)] cursor-pointer"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-[#010217] animate-ping"></span>
+          <span>Démo Live ↗</span>
+        </a>
+        <div v-else class="flex items-center gap-1.5 text-[10px] font-mono-sys text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
           <span class="hidden sm:inline">Module</span> Live
         </div>
@@ -46,8 +57,8 @@
           ref="imageRef"
         />
         
-        <!-- Gradient Overlay -->
-        <div class="absolute inset-0 bg-gradient-to-t from-white/10 via-transparent to-transparent pointer-events-none"></div>
+        <!-- Subtle Dark Navy Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-[#040c1e]/70 via-transparent to-transparent pointer-events-none"></div>
 
         <!-- Specialized Software UI Mockup Overlays for Custom Systems (IDs 3, 4, 5, 6) -->
         <div v-if="project.id === 3" class="absolute inset-3 z-10 flex flex-col justify-between p-3.5 rounded-xl vision-glass-inner border border-white/20 backdrop-blur-md">
@@ -138,9 +149,24 @@
           ></button>
         </div>
 
+        <!-- Live Demo Floating Pill over Image -->
+        <div v-if="project.demoUrl" class="absolute bottom-3 right-3 z-20">
+          <a
+            :href="project.demoUrl"
+            target="_blank"
+            rel="noopener"
+            @click.stop
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#00c2ff] text-[#010217] hover:bg-white hover:scale-105 transition-all shadow-[0_0_16px_rgba(0,194,255,0.5)] cursor-pointer"
+          >
+            <span>▶ Démo Live</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+
         <!-- Expand Icon (Top Right) -->
         <div class="absolute top-4 right-4 z-20 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
           <button 
+            @click.stop="openModal"
             class="p-2.5 bg-black/60 hover:bg-[#00c2ff] hover:text-[#010217] backdrop-blur-md rounded-full text-white transition-all shadow-lg"
             title="View Fullscreen"
           >
@@ -157,7 +183,7 @@
           v-if="showModal"
           :images="project.images || [project.image]"
           :initial-index="activeImageIndex"
-          :project-url="project.previewUrl"
+          :project-url="project.demoUrl || project.previewUrl"
           :project-title="project.title"
           :project-description="project.description"
           :project-category="project.category"
@@ -202,6 +228,19 @@
               {{ benefit }}
             </span>
           </div>
+
+          <div v-if="project.demoUrl" class="mt-5 pt-4 border-t border-white/10">
+            <a
+              :href="project.demoUrl"
+              target="_blank"
+              rel="noopener"
+              @click.stop
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-[#0096e0] to-[#00c2ff] text-[#010217] hover:brightness-110 hover:shadow-[0_0_20px_rgba(0,194,255,0.45)] transition-all cursor-pointer"
+            >
+              <span>▶ Voir la Démo Live (TechMizane)</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
         </div>
         
         <!-- Action Arrow (Bottom Right) -->
@@ -232,6 +271,7 @@ interface Project {
   category: string
   tags: string[]
   technologies?: string[] // Repurposed as Benefits/Impact
+  demoUrl?: string
   previewUrl?: string
   previewBrand?: string
   previewHeadline?: string
@@ -264,6 +304,10 @@ const openModal = () => {
 }
 
 const handleClick = () => {
+  if (props.project.demoUrl) {
+    window.open(props.project.demoUrl, '_blank')
+    return
+  }
   openModal()
 }
 

@@ -71,9 +71,9 @@
 
               <!-- VIEW 1: Dual Auto-Scrolling Stream -->
               <div v-if="activeTab === 'all'" class="absolute inset-0 z-10 flex gap-3 p-3 sm:p-4">
-                <!-- Frosted glass fade masks (softened to allow DNA & ambient light through) -->
-                <div class="pointer-events-none absolute inset-x-0 top-0 h-10 z-30 bg-gradient-to-b from-white/10 via-transparent to-transparent"></div>
-                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-10 z-30 bg-gradient-to-t from-white/10 via-transparent to-transparent"></div>
+                <!-- Frosted dark glass fade masks (blending with deep navy glass) -->
+                <div class="pointer-events-none absolute inset-x-0 top-0 h-10 z-30 bg-gradient-to-b from-[#040c1e]/85 via-transparent to-transparent"></div>
+                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-10 z-30 bg-gradient-to-t from-[#040c1e]/85 via-transparent to-transparent"></div>
 
                 <!-- Column A — scroll up -->
                 <div class="flex-1 overflow-hidden">
@@ -105,9 +105,19 @@
               <!-- VIEW 2: TeckMizanne POS Focus Showcase -->
               <div v-else-if="activeTab === 'pos'" class="absolute inset-0 z-10 flex flex-col p-4 sm:p-5">
                 <div class="flex items-center justify-between mb-3">
-                  <div>
-                    <h3 class="text-white font-bold text-base sm:text-lg">TeckMizanne POS</h3>
-                    <p class="text-xs text-[#00c2ff] font-mono-sys">{{ posScreens[posIndex]?.label }}</p>
+                  <div class="flex items-center gap-3">
+                    <div>
+                      <h3 class="text-white font-bold text-base sm:text-lg">TeckMizanne POS</h3>
+                      <p class="text-xs text-[#00c2ff] font-mono-sys">{{ posScreens[posIndex]?.label }}</p>
+                    </div>
+                    <a
+                      href="https://twamof.github.io/teckmizanne-pos-demo/"
+                      target="_blank"
+                      rel="noopener"
+                      class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-[#0096e0] to-[#00c2ff] text-[#010217] hover:brightness-110 shadow-[0_0_14px_rgba(0,194,255,0.4)] transition-all hover:scale-105"
+                    >
+                      <span>▶ Démo Live ↗</span>
+                    </a>
                   </div>
                   <div class="flex items-center gap-1.5">
                     <button
@@ -129,12 +139,24 @@
                   </div>
                 </div>
 
-                <div class="grow relative rounded-xl overflow-hidden border border-white/20 vision-glass-inner shadow-inner">
+                <div class="grow relative rounded-xl overflow-hidden border border-white/20 vision-glass-inner shadow-inner group/hero-preview">
                   <img
                     :src="posScreens[posIndex]?.src"
                     :alt="posScreens[posIndex]?.label"
                     class="w-full h-full object-cover object-top transition-opacity duration-300"
                   />
+                  <!-- Direct click overlay to open live demo -->
+                  <a
+                    href="https://twamof.github.io/teckmizanne-pos-demo/"
+                    target="_blank"
+                    rel="noopener"
+                    class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover/hero-preview:opacity-100 transition-opacity duration-300 backdrop-blur-[2px]"
+                  >
+                    <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold bg-[#00c2ff] text-[#010217] shadow-[0_0_24px_rgba(0,194,255,0.6)]">
+                      <span>▶ Ouvrir la Démo Interactive</span>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    </span>
+                  </a>
                 </div>
 
                 <!-- Pagination dots -->
@@ -284,7 +306,7 @@ const baseA = [tm1, af1, tm2, af3, tm3]
 const baseB = [af2, tm4, af4, tm1, af5]
 
 const isMobile = ref(typeof window !== 'undefined' ? window.innerWidth < 768 : false)
-const scrollImagesA = computed(() => isMobile.value ? baseA : [...baseA, ...baseA])
+const scrollImagesA = computed(() => [...baseA, ...baseA])
 const scrollImagesB = computed(() => isMobile.value ? [] : [...baseB, ...baseB])
 
 onMounted(() => {
@@ -351,6 +373,14 @@ onMounted(() => {
 @keyframes hero-scroll-down {
   from { transform: translateY(-50%); }
   to { transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .hero-marquee-up,
+  .hero-marquee-down {
+    animation-duration: 44s;
+    will-change: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
