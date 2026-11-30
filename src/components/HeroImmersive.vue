@@ -246,6 +246,7 @@ import af2 from '@/assets/AtellasFleet/Screenshot 2026-02-19 145214.png'
 import af3 from '@/assets/AtellasFleet/Screenshot 2026-02-19 145330.png'
 import af4 from '@/assets/AtellasFleet/Screenshot 2026-02-19 145343.png'
 import af5 from '@/assets/AtellasFleet/Screenshot 2026-02-19 145352.png'
+import td1 from '@/assets/tickDroguerie/TickDroguerie1.webp'
 
 const { t, locale } = useI18n()
 
@@ -302,8 +303,8 @@ const nextFleet = () => {
   fleetIndex.value = (fleetIndex.value + 1) % fleetScreens.value.length
 }
 
-const baseA = [tm1, af1, tm2, af3, tm3]
-const baseB = [af2, tm4, af4, tm1, af5]
+const baseA = [tm1, af1, td1, tm2, af3, tm3]
+const baseB = [af2, td1, tm4, af4, tm1, af5]
 
 const isMobile = ref(typeof window !== 'undefined' ? window.innerWidth < 768 : false)
 const scrollImagesA = computed(() => [...baseA, ...baseA])

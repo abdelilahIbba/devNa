@@ -151,6 +151,16 @@
                 <span>▶ Voir la Démo Live (TechMizane)</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
+              <a
+                v-else-if="project.id === 3"
+                :href="tickDroguerieDemoUrl"
+                target="_blank"
+                rel="noopener"
+                class="w-full px-6 py-4 bg-gradient-to-r from-[#0096e0] to-[#00c2ff] text-[#010217] rounded-full font-bold shadow-[0_0_20px_rgba(0,194,255,0.35)] transition-all duration-300 flex items-center justify-center gap-2 hover:brightness-110 hover:scale-[1.02]"
+              >
+                <span>▶ Voir la Démo Live (TickDroguerie)</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
               <button v-else class="w-full px-6 py-4 vision-glass-inner hover:bg-white/10 text-blue-400 border border-blue-500/30 rounded-full font-semibold transition-all duration-300">
                 Live Demo
               </button>
@@ -204,6 +214,7 @@ import { useRoute } from 'vue-router'
 
 const route = useRoute()
 const teckMizanneDemoUrl = 'https://twamof.github.io/teckmizanne-pos-demo/'
+const tickDroguerieDemoUrl = 'https://twamof.github.io/TickDroguerie-domo/pos.html'
 
 // In a real app, fetch this based on route.params.id
 const project = ref({

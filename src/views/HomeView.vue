@@ -268,6 +268,7 @@ import af2 from '@/assets/AtellasFleet/Screenshot 2026-02-19 145214.png'
 import af3 from '@/assets/AtellasFleet/Screenshot 2026-02-19 145330.png'
 import af4 from '@/assets/AtellasFleet/Screenshot 2026-02-19 145343.png'
 import af5 from '@/assets/AtellasFleet/Screenshot 2026-02-19 145352.png'
+import td1 from '@/assets/tickDroguerie/TickDroguerie1.webp'
 
 const { t, locale } = useI18n()
 
@@ -306,13 +307,15 @@ const featuredProjects = ref([
   },
   {
     id: 3,
-    title: 'ProStock Logistics',
-    description: 'Warehouse optimization suite that reduced processing time by 40% for a major logistics provider.',
-    image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80',
-    category: 'Logistics',
-    tags: ['Efficiency', 'Scale'],
-    technologies: ['Optimization', 'Reporting', 'Cloud'],
-    result: 'Cut order handling cycle time by 40%'
+    title: 'TickDroguerie',
+    description: 'Système tout-en-un de gestion de stock, d\'achats et de caisse POS pour drogueries et quincailleries. Suivi des stocks en direct, alertes de réapprovisionnement et facturation rapide.',
+    image: td1,
+    images: [td1],
+    category: 'Gestion de Stock & Vente',
+    tags: ['Gestion de Stock', 'Achats & Ventes'],
+    technologies: ['Contrôle Stock', 'Caisse Tactile', 'Gestion Achats'],
+    demoUrl: 'https://twamof.github.io/TickDroguerie-domo/pos.html',
+    result: 'Zéro rupture imprévue et inventaire automatisé en temps réel'
   }
 ])
 

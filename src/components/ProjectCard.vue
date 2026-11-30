@@ -53,33 +53,15 @@
           :src="displayImage" 
           :alt="project.title"
           class="w-full h-full object-cover transform origin-center transition-transform duration-700 will-change-transform"
-          :class="[project.id > 2 ? 'opacity-30 blur-[2px] scale-105' : '']"
+          :class="[!project.demoUrl && project.id > 3 ? 'opacity-30 blur-[2px] scale-105' : '']"
           ref="imageRef"
         />
         
         <!-- Subtle Dark Navy Gradient Overlay -->
         <div class="absolute inset-0 bg-gradient-to-t from-[#040c1e]/70 via-transparent to-transparent pointer-events-none"></div>
 
-        <!-- Specialized Software UI Mockup Overlays for Custom Systems (IDs 3, 4, 5, 6) -->
-        <div v-if="project.id === 3" class="absolute inset-3 z-10 flex flex-col justify-between p-3.5 rounded-xl vision-glass-inner border border-white/20 backdrop-blur-md">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-mono-sys text-[#00c2ff] uppercase tracking-wider">WMS Intelligence • Quai 04</span>
-            <span class="text-[10px] font-semibold text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-full">+24% Flux</span>
-          </div>
-          <div>
-            <div class="text-xs text-[#9aa8bc] font-mono-sys mb-1">Cadence de traitement</div>
-            <div class="text-xl font-bold font-mono text-white tracking-tight">1 840 <span class="text-xs text-[#00c2ff]">colis / heure</span></div>
-            <div class="mt-2 w-full bg-white/10 rounded-full h-1.5 overflow-hidden">
-              <div class="bg-gradient-to-r from-[#0096e0] to-[#00c2ff] h-full w-[88%]"></div>
-            </div>
-          </div>
-          <div class="flex items-center justify-between text-[10px] text-[#9aa8bc] font-mono-sys pt-1 border-t border-white/10">
-            <span>Scan RFID / Code-Barres</span>
-            <span class="text-[#00c2ff]">Synchronisé</span>
-          </div>
-        </div>
-
-        <div v-else-if="project.id === 4" class="absolute inset-3 z-10 flex flex-col justify-between p-3.5 rounded-xl vision-glass-inner border border-white/20 backdrop-blur-md">
+        <!-- Specialized Software UI Mockup Overlays for Custom Systems without direct live demo (IDs 4, 5, 6) -->
+        <div v-if="!project.demoUrl && project.id === 4" class="absolute inset-3 z-10 flex flex-col justify-between p-3.5 rounded-xl vision-glass-inner border border-white/20 backdrop-blur-md">
           <div class="flex items-center justify-between">
             <span class="text-[10px] font-mono-sys text-[#00c2ff] uppercase tracking-wider">SantéConnect CRM • Clinique</span>
             <span class="text-[10px] font-semibold text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-full">RGPD & HDS</span>
@@ -127,8 +109,8 @@
           </div>
         </div>
         
-        <!-- Category Badge (Top Left, only for screenshot projects 1 & 2) -->
-        <div v-if="project.id <= 2" class="absolute top-4 left-4 z-10">
+        <!-- Category Badge (Top Left, for systems with screenshots & live demos) -->
+        <div v-if="project.demoUrl || project.id <= 3" class="absolute top-4 left-4 z-10">
           <span class="px-3.5 py-1 text-xs font-semibold tracking-wide uppercase text-[#010217] bg-[#00c2ff] rounded-full shadow-lg">
             {{ project.category }}
           </span>
@@ -237,7 +219,7 @@
               @click.stop
               class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-[#0096e0] to-[#00c2ff] text-[#010217] hover:brightness-110 hover:shadow-[0_0_20px_rgba(0,194,255,0.45)] transition-all cursor-pointer"
             >
-              <span>▶ Voir la Démo Live (TechMizane)</span>
+              <span>▶ Voir la Démo Live ({{ project.title }})</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
             </a>
           </div>

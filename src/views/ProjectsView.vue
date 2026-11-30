@@ -70,6 +70,7 @@ import af2 from '@/assets/AtellasFleet/Screenshot 2026-02-19 145214.png'
 import af3 from '@/assets/AtellasFleet/Screenshot 2026-02-19 145330.png'
 import af4 from '@/assets/AtellasFleet/Screenshot 2026-02-19 145343.png'
 import af5 from '@/assets/AtellasFleet/Screenshot 2026-02-19 145352.png'
+import td1 from '@/assets/tickDroguerie/TickDroguerie1.webp'
 
 const { t, locale } = useI18n()
 
@@ -152,21 +153,23 @@ const localizedProjects = computed(() => {
     {
       id: 3,
       sectorKey: 'logistics' as SectorKey,
-      title: 'ProStock Logistics',
+      title: 'TickDroguerie',
       description: isFr
-        ? 'Suite d’optimisation d’entrepôt réduisant de 40% le cycle de traitement et d’expédition des commandes pour un opérateur logistique.'
+        ? 'Système tout-en-un de gestion de stock, d’achats et de caisse POS pour drogueries, quincailleries et distributeurs. Suivi des entrées/sorties en temps réel, alertes stock faible et facturation rapide.'
         : isAr
-        ? 'حزمة برمجية متطورة لإدارة المستودعات قلصت زمن معالجة الطلبات بنسبة 40% لشركة لوجستية كبرى.'
-        : 'Warehouse optimization suite reducing order processing time by 40% for a major logistics provider.',
-      image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80',
-      category: isFr ? 'Logistique' : isAr ? 'اللوجستيات' : 'Logistics',
-      tags: isFr ? ['Échelle', 'Flux'] : isAr ? ['توسع', 'تدفق'] : ['Scale'],
-      technologies: isFr ? ['Efficacité', 'Traçabilité', 'WMS'] : isAr ? ['كفاءة', 'تتبع', 'WMS'] : ['Efficiency', 'Tracking'],
+        ? 'منظومة شاملة لإدارة المخزون والمشتريات والمبيعات ونقاط البيع لمحلات العقاقير ومواد البناء والكهرباء. تتبع فوري للمخزون، تنبيهات المواد الناقصة وفواتير بيع سريعة.'
+        : 'All-in-one stock management, purchasing, and POS checkout system for hardware stores, building supplies, and distributors. Real-time inventory tracking, low-stock alerts, and fast counter sales.',
+      image: td1,
+      images: [td1],
+      category: isFr ? 'Gestion de Stock & Vente' : isAr ? 'المخزون ونقاط البيع' : 'Stock & POS',
+      tags: isFr ? ['Gestion de Stock', 'Achats & Ventes'] : isAr ? ['إدارة المخزون', 'البيع والشراء'] : ['Stock Management', 'Sales & Purchases'],
+      technologies: isFr ? ['Contrôle Stock', 'Caisse Rapide', 'Gestion Achats'] : isAr ? ['مراقبة المخزون', 'نقطة بيع سريعة', 'إدارة المشتريات'] : ['Stock Control', 'Fast POS', 'Purchasing Sync'],
+      demoUrl: 'https://twamof.github.io/TickDroguerie-domo/pos.html',
       result: isFr
-        ? 'Délai de traitement des commandes réduit de 40%'
+        ? 'Zéro rupture imprévue et inventaire 100% fiabilisé'
         : isAr
-        ? 'خفض زمن مناولة الطلبيات بنسبة 40%'
-        : 'Cut order handling cycle time by 40%'
+        ? 'القضاء على نفاد المخزون وجرد رقمي فوري 100%'
+        : 'Zero stockouts and 100% reliable continuous inventory'
     },
     {
       id: 4,
