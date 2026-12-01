@@ -71,6 +71,10 @@ import af3 from '@/assets/AtellasFleet/Screenshot 2026-02-19 145330.png'
 import af4 from '@/assets/AtellasFleet/Screenshot 2026-02-19 145343.png'
 import af5 from '@/assets/AtellasFleet/Screenshot 2026-02-19 145352.png'
 import td1 from '@/assets/tickDroguerie/TickDroguerie1.webp'
+import am1 from '@/assets/adnMedical/AdnMedical1.webp'
+import am2 from '@/assets/adnMedical/AdnMedical2.webp'
+import am3 from '@/assets/adnMedical/AdnMedical3.webp'
+import am4 from '@/assets/adnMedical/AdnMedical4.webp'
 
 const { t, locale } = useI18n()
 
@@ -174,21 +178,23 @@ const localizedProjects = computed(() => {
     {
       id: 4,
       sectorKey: 'corporate' as SectorKey,
-      title: 'MediCare CRM',
+      title: 'ADN Médical',
       description: isFr
-        ? 'Système sécurisé de gestion des patients pour réseau de cliniques privées. Planification des rendez-vous améliorée de 60%.'
+        ? 'Plateforme complète de gestion pour cabinets médicaux et cliniques. Dossiers patients informatisés, agenda de rendez-vous, suivi des soins, encaissements, clôture Z-Report et inventaire médical.'
         : isAr
-        ? 'نظام آمن لإدارة المرضى والمواعيد لشبكة عيادات خاصة. ساهم في رفع كفاءة جدولة المواعيد بنسبة 60%.'
-        : 'Secure patient management system for a private clinic network. Improved appointment scheduling efficiency by 60%.',
-      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80',
-      category: isFr ? 'Santé & Entreprise' : isAr ? 'الرعاية الصحية' : 'Corporate',
-      tags: isFr ? ['Santé', 'Sécurité'] : isAr ? ['صحة', 'أمان'] : ['Healthcare'],
-      technologies: isFr ? ['Sécurité', 'Prise de RDV', 'Dossier Médical'] : isAr ? ['أمان', 'جدولة', 'ملفات طبية'] : ['Security', 'Scheduling'],
+        ? 'منظومة طبية متكاملة لتسيير عيادات الأطباء والمراكز الصحية. ملفات المرضى الرقمية، جدولة المواعيد، تتبع العلاجات، التحصيل المالي وإدارة المخزون الطبي.'
+        : 'Complete management platform for medical practices and doctors’ clinics. Digital patient records, appointment scheduling, clinical care tracking, billing, Z-Report closing, and medical inventory.',
+      image: am1,
+      images: [am1, am2, am3, am4],
+      category: isFr ? 'Santé & Cliniques' : isAr ? 'العيادات الطبية' : 'Healthcare & Clinics',
+      tags: isFr ? ['Cabinets Médicaux', 'Dossiers Patients'] : isAr ? ['عيادات الأطباء', 'ملفات المرضى'] : ['Medical Clinics', 'Patient Records'],
+      technologies: isFr ? ['Dossier Patient', 'Agenda RDV', 'Soins & Inventaire'] : isAr ? ['ملف المريض', 'جدولة المواعيد', 'العلاجات والمخزون'] : ['Patient EHR', 'Appointments', 'Care & Inventory'],
+      demoUrl: 'https://twamof.github.io/DN-M-dical-D-mo/',
       result: isFr
-        ? 'Efficacité de planification améliorée de 60%'
+        ? 'Prise de RDV +60% plus rapide et suivi clinique 100% digitalisé'
         : isAr
-        ? 'تحسين دقة وسرعة المواعيد بنسبة 60%'
-        : 'Improved scheduling efficiency by 60%'
+        ? 'رفع كفاءة إدارة المواعيد بنسبة 60% ورقمنة كاملة للمتابعة الطبية'
+        : '60% faster appointment scheduling and 100% digitalized clinical workflow'
     },
     {
       id: 5,

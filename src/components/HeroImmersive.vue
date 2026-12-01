@@ -42,7 +42,7 @@
         <div ref="panelRef" class="lg:col-span-6 xl:col-span-7 opacity-0 translate-y-4 relative">
           <!-- Interactive System Switcher Tabs -->
           <div class="flex items-center justify-between gap-2 mb-3 px-1 z-30 relative flex-wrap">
-            <div class="inline-flex p-1 rounded-full vision-glass-inner border border-white/20 backdrop-blur-xl shadow-lg">
+            <div class="inline-flex flex-wrap justify-center p-1 rounded-2xl sm:rounded-full vision-glass-inner border border-white/20 backdrop-blur-xl shadow-lg">
               <button
                 v-for="tab in systemTabs"
                 :key="tab.id"
@@ -220,6 +220,76 @@
                 </div>
               </div>
 
+              <!-- VIEW 4: ADN Médical Focus Showcase -->
+              <div v-else-if="activeTab === 'medical'" class="absolute inset-0 z-10 flex flex-col p-4 sm:p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center gap-3">
+                    <div>
+                      <h3 class="text-white font-bold text-base sm:text-lg">ADN Médical</h3>
+                      <p class="text-xs text-[#00c2ff] font-mono-sys">{{ medicalScreens[medicalIndex]?.label }}</p>
+                    </div>
+                    <a
+                      href="https://twamof.github.io/DN-M-dical-D-mo/"
+                      target="_blank"
+                      rel="noopener"
+                      class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-[#0096e0] to-[#00c2ff] text-[#010217] hover:brightness-110 shadow-[0_0_14px_rgba(0,194,255,0.4)] transition-all hover:scale-105"
+                    >
+                      <span>▶ Démo Live ↗</span>
+                    </a>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      @click="prevMedical"
+                      class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+                      aria-label="Previous screen"
+                    >
+                      ‹
+                    </button>
+                    <button
+                      type="button"
+                      @click="nextMedical"
+                      class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+                      aria-label="Next screen"
+                    >
+                      ›
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grow relative rounded-xl overflow-hidden border border-white/20 vision-glass-inner shadow-inner group/hero-preview">
+                  <img
+                    :src="medicalScreens[medicalIndex]?.src"
+                    :alt="medicalScreens[medicalIndex]?.label"
+                    class="w-full h-full object-cover object-top transition-opacity duration-300"
+                  />
+                  <!-- Direct click overlay to open live demo -->
+                  <a
+                    href="https://twamof.github.io/DN-M-dical-D-mo/"
+                    target="_blank"
+                    rel="noopener"
+                    class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover/hero-preview:opacity-100 transition-opacity duration-300 backdrop-blur-[2px]"
+                  >
+                    <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold bg-[#00c2ff] text-[#010217] shadow-[0_0_24px_rgba(0,194,255,0.6)]">
+                      <span>▶ Ouvrir la Démo Interactive</span>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    </span>
+                  </a>
+                </div>
+
+                <!-- Pagination dots -->
+                <div class="flex justify-center gap-1.5 mt-3">
+                  <button
+                    v-for="(_, idx) in medicalScreens"
+                    :key="`med-dot-${idx}`"
+                    type="button"
+                    @click="medicalIndex = idx"
+                    class="h-1.5 rounded-full transition-all duration-300"
+                    :class="medicalIndex === idx ? 'w-6 bg-[#00c2ff]' : 'w-1.5 bg-white/30'"
+                  ></button>
+                </div>
+              </div>
+
               <!-- Bottom badge -->
               <div class="absolute bottom-3 left-3 z-40 flex items-center gap-2 px-3 py-1.5 ios-glass-pill shadow-lg">
                 <span class="w-2 h-2 rounded-full bg-[#00c2ff] animate-pulse"></span>
@@ -247,6 +317,10 @@ import af3 from '@/assets/AtellasFleet/Screenshot 2026-02-19 145330.png'
 import af4 from '@/assets/AtellasFleet/Screenshot 2026-02-19 145343.png'
 import af5 from '@/assets/AtellasFleet/Screenshot 2026-02-19 145352.png'
 import td1 from '@/assets/tickDroguerie/TickDroguerie1.webp'
+import am1 from '@/assets/adnMedical/AdnMedical1.webp'
+import am2 from '@/assets/adnMedical/AdnMedical2.webp'
+import am3 from '@/assets/adnMedical/AdnMedical3.webp'
+import am4 from '@/assets/adnMedical/AdnMedical4.webp'
 
 const { t, locale } = useI18n()
 
@@ -257,17 +331,19 @@ const badgeRef = ref<HTMLElement | null>(null)
 const panelRef = ref<HTMLElement | null>(null)
 
 // Interactive Tabs State
-const activeTab = ref<'all' | 'pos' | 'fleet'>('all')
+const activeTab = ref<'all' | 'pos' | 'fleet' | 'medical'>('all')
 
 const systemTabs = computed(() => [
   { id: 'all' as const, label: locale.value === 'fr' ? 'Flux global' : locale.value === 'ar' ? 'البث العام' : 'Live Stream' },
   { id: 'pos' as const, label: 'TeckMizanne POS' },
   { id: 'fleet' as const, label: 'AutoFleet Manager' },
+  { id: 'medical' as const, label: 'ADN Médical' },
 ])
 
 const activeSystemTag = computed(() => {
   if (activeTab.value === 'pos') return 'Retail · Multi-Magasin'
   if (activeTab.value === 'fleet') return 'Transport · Flotte Connectée'
+  if (activeTab.value === 'medical') return 'Santé · Cabinets & Cliniques'
   return 'Production · Multi-Secteurs'
 })
 
@@ -303,8 +379,23 @@ const nextFleet = () => {
   fleetIndex.value = (fleetIndex.value + 1) % fleetScreens.value.length
 }
 
-const baseA = [tm1, af1, td1, tm2, af3, tm3]
-const baseB = [af2, td1, tm4, af4, tm1, af5]
+const medicalIndex = ref(0)
+const medicalScreens = computed(() => [
+  { src: am1, label: locale.value === 'fr' ? 'Tableau de bord Clinique' : locale.value === 'ar' ? 'لوحة تحكم العيادة' : 'Clinic Dashboard' },
+  { src: am2, label: locale.value === 'fr' ? 'Dossiers Patients 360°' : locale.value === 'ar' ? 'ملفات المرضى الرقمية' : 'Patient EHR & Records' },
+  { src: am3, label: locale.value === 'fr' ? 'Agenda & Rendez-vous' : locale.value === 'ar' ? 'جدولة المواعيد' : 'Appointments Calendar' },
+  { src: am4, label: locale.value === 'fr' ? 'Inventaire Médical' : locale.value === 'ar' ? 'إدارة المخزون الطبي' : 'Medical Inventory' },
+])
+
+const prevMedical = () => {
+  medicalIndex.value = (medicalIndex.value - 1 + medicalScreens.value.length) % medicalScreens.value.length
+}
+const nextMedical = () => {
+  medicalIndex.value = (medicalIndex.value + 1) % medicalScreens.value.length
+}
+
+const baseA = [tm1, af1, td1, am1, tm2, af3]
+const baseB = [af2, am2, td1, tm4, af4, af5]
 
 const isMobile = ref(typeof window !== 'undefined' ? window.innerWidth < 768 : false)
 const scrollImagesA = computed(() => [...baseA, ...baseA])

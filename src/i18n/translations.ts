@@ -216,6 +216,7 @@ const shared = {
       scoperOptions: {
         erp: 'ERP / Retail POS',
         fleet: 'CRM & Fleet Tracking',
+        medical: 'Medical Clinic System (ADN Médical)',
         ai: 'AI & Automations',
         custom: 'Custom SaaS Platform',
         audit: 'Tech Audit & Redesign',
@@ -485,6 +486,7 @@ const shared = {
       scoperOptions: {
         erp: 'ERP & Caisse Tactile (POS)',
         fleet: 'CRM & Gestion de Flotte',
+        medical: 'Gestion Cabinet Médical (ADN Médical)',
         ai: 'Intégration IA & Automatisation',
         custom: 'Plateforme Sur-Mesure / SaaS',
         audit: 'Audit & Refonte Tech',
@@ -754,6 +756,7 @@ const shared = {
       scoperOptions: {
         erp: 'ERP وإدارة المبيعات (POS)',
         fleet: 'CRM وتتبع الأسطول',
+        medical: 'إدارة العيادات الطبية (ADN Médical)',
         ai: 'حلول الذكاء الاصطناعي والأتمتة',
         custom: 'منصة برمجية مخصصة / SaaS',
         audit: 'تدقيق وتحديث الأنظمة',

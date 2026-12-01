@@ -53,31 +53,15 @@
           :src="displayImage" 
           :alt="project.title"
           class="w-full h-full object-cover transform origin-center transition-transform duration-700 will-change-transform"
-          :class="[!project.demoUrl && project.id > 3 ? 'opacity-30 blur-[2px] scale-105' : '']"
+          :class="[!project.demoUrl && project.id > 4 ? 'opacity-30 blur-[2px] scale-105' : '']"
           ref="imageRef"
         />
         
         <!-- Subtle Dark Navy Gradient Overlay -->
         <div class="absolute inset-0 bg-gradient-to-t from-[#040c1e]/70 via-transparent to-transparent pointer-events-none"></div>
 
-        <!-- Specialized Software UI Mockup Overlays for Custom Systems without direct live demo (IDs 4, 5, 6) -->
-        <div v-if="!project.demoUrl && project.id === 4" class="absolute inset-3 z-10 flex flex-col justify-between p-3.5 rounded-xl vision-glass-inner border border-white/20 backdrop-blur-md">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-mono-sys text-[#00c2ff] uppercase tracking-wider">SantéConnect CRM • Clinique</span>
-            <span class="text-[10px] font-semibold text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-full">RGPD & HDS</span>
-          </div>
-          <div>
-            <div class="text-xs text-[#9aa8bc] font-mono-sys mb-1">File active & Rendez-vous</div>
-            <div class="text-xl font-bold font-mono text-white tracking-tight">42 <span class="text-xs text-emerald-300">Patients planifiés</span></div>
-            <div class="text-[11px] text-[#9aa8bc] mt-1">Délai d'attente moyen : <strong class="text-white">6 min</strong></div>
-          </div>
-          <div class="flex items-center justify-between text-[10px] text-[#9aa8bc] font-mono-sys pt-1 border-t border-white/10">
-            <span>Dossier médical chiffré</span>
-            <span class="text-emerald-400">AES-256 Actif</span>
-          </div>
-        </div>
-
-        <div v-else-if="project.id === 5" class="absolute inset-3 z-10 flex flex-col justify-between p-3.5 rounded-xl vision-glass-inner border border-white/20 backdrop-blur-md">
+        <!-- Specialized Software UI Mockup Overlays for Custom Systems without direct live demo (IDs 5, 6) -->
+        <div v-if="!project.demoUrl && project.id === 5" class="absolute inset-3 z-10 flex flex-col justify-between p-3.5 rounded-xl vision-glass-inner border border-white/20 backdrop-blur-md">
           <div class="flex items-center justify-between">
             <span class="text-[10px] font-mono-sys text-[#00c2ff] uppercase tracking-wider">CityReal Engine • B2B</span>
             <span class="text-[10px] font-semibold text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-full">96.8% Rempli</span>
@@ -110,7 +94,7 @@
         </div>
         
         <!-- Category Badge (Top Left, for systems with screenshots & live demos) -->
-        <div v-if="project.demoUrl || project.id <= 3" class="absolute top-4 left-4 z-10">
+        <div v-if="project.demoUrl || project.id <= 4" class="absolute top-4 left-4 z-10">
           <span class="px-3.5 py-1 text-xs font-semibold tracking-wide uppercase text-[#010217] bg-[#00c2ff] rounded-full shadow-lg">
             {{ project.category }}
           </span>

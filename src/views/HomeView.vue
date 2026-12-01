@@ -79,7 +79,7 @@
           </router-link>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" ref="projectsGrid">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" ref="projectsGrid">
           <ProjectCard
             v-for="project in featuredProjects"
             :key="project.id"
@@ -269,6 +269,10 @@ import af3 from '@/assets/AtellasFleet/Screenshot 2026-02-19 145330.png'
 import af4 from '@/assets/AtellasFleet/Screenshot 2026-02-19 145343.png'
 import af5 from '@/assets/AtellasFleet/Screenshot 2026-02-19 145352.png'
 import td1 from '@/assets/tickDroguerie/TickDroguerie1.webp'
+import am1 from '@/assets/adnMedical/AdnMedical1.webp'
+import am2 from '@/assets/adnMedical/AdnMedical2.webp'
+import am3 from '@/assets/adnMedical/AdnMedical3.webp'
+import am4 from '@/assets/adnMedical/AdnMedical4.webp'
 
 const { t, locale } = useI18n()
 
@@ -316,6 +320,18 @@ const featuredProjects = ref([
     technologies: ['Contrôle Stock', 'Caisse Tactile', 'Gestion Achats'],
     demoUrl: 'https://twamof.github.io/TickDroguerie-domo/pos.html',
     result: 'Zéro rupture imprévue et inventaire automatisé en temps réel'
+  },
+  {
+    id: 4,
+    title: 'ADN Médical',
+    description: 'Plateforme complète de gestion pour cabinets médicaux et cliniques. Dossiers patients, agenda des rendez-vous, suivi des soins, encaissements et inventaire médical.',
+    image: am1,
+    images: [am1, am2, am3, am4],
+    category: 'Santé & Cliniques',
+    tags: ['Cabinets Médicaux', 'Dossiers Patients'],
+    technologies: ['Dossier Patient', 'Agenda RDV', 'Soins & Inventaire'],
+    demoUrl: 'https://twamof.github.io/DN-M-dical-D-mo/',
+    result: 'Prise de RDV +60% plus rapide et suivi clinique 100% digitalisé'
   }
 ])
 
